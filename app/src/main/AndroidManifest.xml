@@ -9,7 +9,7 @@
 
     <application
         android:allowBackup="true"
-        android:label="Tamil DJ Cutter 5D"
+        android:label="Smart DJ Dialogue"
         android:supportsRtl="true"
         android:hardwareAccelerated="true"
         android:theme="@style/Theme.AppCompat.NoActionBar"
