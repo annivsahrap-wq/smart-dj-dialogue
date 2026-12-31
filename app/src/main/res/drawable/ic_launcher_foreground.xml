@@ -6,33 +6,26 @@
     android:viewportHeight="108">
     <!-- Outer neon ring -->
     <path
-        android:pathData="M54,54m-30,0a30,30 0,1 1,60 0a30,30 0,1 1,-60 0"
-        android:strokeWidth="3.5"
-        android:strokeColor="#38BDF8"
-        android:fillColor="#1E293B" />
-    <!-- Vinyl grooves -->
+        android:pathData="M54,24 A30,30 0 1,1 53.99,24 Z"
+        android:strokeWidth="4"
+        android:strokeColor="#FF38BDF8"
+        android:fillColor="#FF0F172A"/>
+    <!-- Inner vinyl groove -->
     <path
-        android:pathData="M54,54m-22,0a22,22 0,1 1,44 0a22,22 0,1 1,-44 0"
-        android:strokeWidth="1.5"
-        android:strokeColor="#F97316"
-        android:strokeAlpha="0.85"
-        android:fillColor="#00000000" />
-    <!-- Center label -->
+        android:pathData="M54,32 A22,22 0 1,1 53.99,32 Z"
+        android:strokeWidth="2"
+        android:strokeColor="#FFF97316"
+        android:fillColor="#FF1E293B"/>
+    <!-- Soundwave bars -->
     <path
-        android:pathData="M54,54m-11,0a11,11 0,1 1,22 0a11,11 0,1 1,-22 0"
-        android:fillColor="#F97316" />
-    <!-- Equalizer / waveform bars -->
-    <path
-        android:pathData="M43,54 L43,49 M48,59 L48,45 M54,62 L54,42 M60,59 L60,45 M65,54 L65,49"
-        android:strokeWidth="3"
+        android:pathData="M42,50 L42,58 M48,43 L48,65 M54,39 L54,69 M60,44 L60,64 M66,50 L66,58"
+        android:strokeWidth="4"
         android:strokeLineCap="round"
-        android:strokeColor="#FFFFFF" />
-    <!-- Top glossy highlight arc -->
+        android:strokeColor="#FF38BDF8"/>
+    <!-- Gloss highlight arc -->
     <path
-        android:pathData="M34,36 A26,26 0 0,1 74,36"
+        android:pathData="M34,42 A22,22 0 0,1 74,42"
         android:strokeWidth="2.5"
         android:strokeLineCap="round"
-        android:strokeColor="#E0F2FE"
-        android:strokeAlpha="0.7"
-        android:fillColor="#00000000" />
+        android:strokeColor="#80FFFFFF"/>
 </vector>
