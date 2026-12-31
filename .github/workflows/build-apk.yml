@@ -1,4 +1,4 @@
-name: Build Tamil DJ Cutter 5D APK
+name: Build Smart DJ Dialogue APK
 
 on:
   push:
@@ -32,6 +32,6 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Tamil-DJ-Cutter-5D-APK
+          name: Smart-DJ-Dialogue-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
