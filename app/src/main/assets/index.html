@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Smart DJ Dialogue — 5D Audio Studio</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --card: rgba(15, 23, 42, 0.78);
+    --card-border: rgba(56, 189, 248, 0.28);
+    --cyan: #38bdf8;
+    --orange: #f97316;
+    --emerald: #10b981;
+    --red: #ef4444;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 15% 10%, #1e1b4b 0%, #0b1120 45%, #050811 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 12px;
+    padding-bottom: 180px;
+  }
+  .glass {
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-badge {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0ea5e9, #1e1b4b 55%, #f97316);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 16px; color: #fff;
+    box-shadow: 0 0 16px rgba(56,189,248,0.55), inset 0 2px 4px rgba(255,255,255,0.4);
+    border: 2px solid rgba(255,255,255,0.35);
+  }
+  .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; }
+  .brand small { color: var(--muted); font-size: 11px; display: block; }
+  .btn-5d {
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(180deg, rgba(56,189,248,0.95) 0%, rgba(2,132,199,0.95) 100%);
+    box-shadow: 0 5px 0 #075985, 0 8px 18px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.55);
+    transition: transform 0.08s, box-shadow 0.08s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-5d:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #075985, 0 3px 8px rgba(0,0,0,0.4);
+  }
+  .btn-orange {
+    background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+    box-shadow: 0 5px 0 #9a3412, 0 8px 18px rgba(249,115,22,0.35), inset 0 1px 1px rgba(255,255,255,0.5);
+  }
+  .btn-orange:active { box-shadow: 0 2px 0 #9a3412; }
+  .btn-green {
+    background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+    box-shadow: 0 5px 0 #065f46, 0 8px 18px rgba(16,185,129,0.35), inset 0 1px 1px rgba(255,255,255,0.5);
+  }
+  .btn-green:active { box-shadow: 0 2px 0 #065f46; }
+  .btn-red {
+    background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
+    box-shadow: 0 5px 0 #991b1b, 0 8px 18px rgba(239,68,68,0.35), inset 0 1px 1px rgba(255,255,255,0.5);
+  }
+  .btn-red:active { box-shadow: 0 2px 0 #991b1b; }
+  .btn-dark {
+    background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+    box-shadow: 0 5px 0 #0f172a, 0 6px 14px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.2);
+  }
+  .btn-dark:active { box-shadow: 0 2px 0 #0f172a; }
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+  }
+  .tab { opacity: 0.78; }
+  .tab.active {
+    opacity: 1;
+    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+    box-shadow: 0 5px 0 #075985, 0 0 16px rgba(56,189,248,0.55);
+  }
+  .tip-banner {
+    background: rgba(56,189,248,0.12);
+    border: 1px dashed rgba(56,189,248,0.5);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #bae6fd;
+    margin-top: 10px;
+  }
+  .queue-strip {
+    display: flex; gap: 8px; overflow-x: auto; padding: 8px 2px; margin-top: 8px;
+  }
+  .q-item {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(30,41,59,0.85);
+    border: 1px solid rgba(148,163,184,0.25);
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .q-item.active {
+    border-color: var(--cyan);
+    background: rgba(2,132,199,0.35);
+    box-shadow: 0 0 12px rgba(56,189,248,0.35);
+  }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .between { justify-content: space-between; }
+  .badge {
+    background: rgba(56,189,248,0.18);
+    border: 1px solid rgba(56,189,248,0.4);
+    color: #7dd3fc;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  canvas#waveform {
+    width: 100%; height: 150px;
+    background: #060a14;
+    border-radius: 12px;
+    border: 1px solid rgba(56,189,248,0.25);
+    display: block;
+    margin: 10px 0;
+    cursor: crosshair;
+  }
+  input[type="number"], input[type="text"], select, textarea {
+    background: rgba(15,23,42,0.9);
+    border: 1px solid rgba(148,163,184,0.35);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 14px;
+    outline: none;
+  }
+  textarea#transcriptTextarea {
+    width: 100%;
+    min-height: 90px;
+    margin-top: 10px;
+    scroll-margin-bottom: 160px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .pad-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .dj-pad {
+    min-height: 92px;
+    border-radius: 14px;
+    padding: 12px;
+    text-align: left;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(145deg, rgba(14,165,233,0.85), rgba(30,27,75,0.95));
+    box-shadow: 0 6px 0 #0c4a6e, 0 10px 20px rgba(0,0,0,0.45), inset 0 1px 2px rgba(255,255,255,0.4);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .dj-pad:active { transform: translateY(3px); box-shadow: 0 3px 0 #0c4a6e; }
+  .hidden { display: none !important; }
+  #toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: rgba(15,23,42,0.95); border: 1px solid var(--cyan);
+    color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; z-index: 9999;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="glass">
+  <div class="header">
+    <div class="brand">
+      <div class="logo-badge">DJ</div>
+      <div>
+        <h1>Smart DJ Dialogue</h1>
+        <small>5D Tamil Audio Cutter, Live Transcribe & Soundboard Studio</small>
+      </div>
+    </div>
+    <div class="row">
+      <span class="badge">● Offline Ready • v1.0.2</span>
+      <button class="btn-5d btn-red" id="masterStopBtn">■ MASTER STOP</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="btn-5d btn-dark tab active" data-tab="cutter">Audio Cutter & Transcribe</button>
+    <button class="btn-5d btn-dark tab" data-tab="library">My Dialogue Library</button>
+    <button class="btn-5d btn-dark tab" data-tab="live">DJ Live Mode</button>
+    <button class="btn-5d btn-dark tab" data-tab="settings">Settings & Backup</button>
+  </div>
+</div>
+
+<!-- CUTTER TAB -->
+<div id="tab-cutter">
+  <div class="glass" id="dropZone">
+    <div class="row between">
+      <div class="row">
+        <button class="btn-5d" id="bulkLoadBtn">+ Add Audio Files (Bulk)</button>
+        <input type="file" id="bulkFileInput" multiple class="hidden" />
+        <button class="btn-5d btn-orange" id="loadToneBtn">+ Load Test Tone</button>
+        <span class="badge" id="queueCountBadge">Queue: 0</span>
+      </div>
+      <div class="row">
+        <button class="btn-5d btn-dark" id="skipBtn">Skip</button>
+        <button class="btn-5d btn-red" id="removeBtn">Remove</button>
+        <label style="font-size:12px; display:flex; align-items:center; gap:4px;">
+          <input type="checkbox" id="autoLoadNext" checked /> Auto-load next after Save
+        </label>
+      </div>
+    </div>
+    <div class="tip-banner">
+      <strong>Android tip:</strong> Tap <strong>+ Add Audio Files (Bulk)</strong> → open your folder → long-press 1 file → <strong>Select All</strong> → tap <strong>Select</strong> (top-right). No strict filter is used so all clips load.
+    </div>
+    <div class="queue-strip" id="queueStrip"></div>
+  </div>
+
+  <div class="glass">
+    <div class="row between">
+      <div class="row">
+        <strong id="activeFileName">No audio loaded</strong>
+        <span class="badge" id="durationBadge">00:00.00</span>
+        <span class="badge" id="playheadBadge">Playhead: 00:00.00</span>
+      </div>
+      <div class="row">
+        <label style="font-size:12px;">Zoom <input type="range" id="zoomSlider" min="1" max="8" step="0.5" value="1" /></label>
+      </div>
+    </div>
+    <canvas id="waveform" width="1000" height="150"></canvas>
+    <div class="row between">
+      <div class="row">
+        <button class="btn-5d btn-dark" id="setStartBtn">Set Start (S)</button>
+        <button class="btn-5d btn-dark" id="setEndBtn">Set End (E)</button>
+        <label style="font-size:12px;">START <input type="number" id="startInput" step="0.05" value="0" style="width:76px;" />s</label>
+        <label style="font-size:12px;">END <input type="number" id="endInput" step="0.05" value="0" style="width:76px;" />s</label>
+      </div>
+      <div class="row">
+        <label style="font-size:12px;">Gain <input type="range" id="gainSlider" min="0" max="2" step="0.1" value="1" /></label>
+        <label style="font-size:12px;">Speed <select id="speedSelect"><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE TRANSCRIBE BAR WITH PREV / NEXT RIGHT NEXT TO PLAY / STOP -->
+  <div class="glass">
+    <div class="row between" style="margin-bottom:8px;">
+      <strong>🎙️ Live Transcribe (Gboard-Safe Tamil Voice Typing)</strong>
+      <span class="badge">Use Headphones + Repeat Aloud for Best Accuracy</span>
+    </div>
+    <div class="row">
+      <button class="btn-5d btn-dark" id="prevBtn">← Prev</button>
+      <button class="btn-5d btn-green" id="playSelBtn">▶ Play Selection</button>
+      <button class="btn-5d btn-red" id="stopSelBtn">■ Stop</button>
+      <button class="btn-5d btn-dark" id="nextBtn">Next →</button>
+      <label style="font-size:13px; display:flex; align-items:center; gap:5px; margin-left:6px;">
+        <input type="checkbox" id="loopChk" /> 🔁 Loop
+      </label>
+    </div>
+    <textarea id="transcriptTextarea" placeholder="Tap here, press Gboard mic icon, and speak/transcribe the Tamil dialogue..."></textarea>
+    <div class="row between" style="margin-top:10px;">
+      <div class="row">
+        <input type="text" id="clipTitleInput" placeholder="Clip Title (optional)" style="width:180px;" />
+        <select id="categorySelect">
+          <option value="Comedy">Comedy</option>
+          <option value="Mass">Mass</option>
+          <option value="Action">Action</option>
+          <option value="BGM">BGM</option>
+          <option value="Custom">Custom</option>
+        </select>
+      </div>
+      <button class="btn-5d btn-orange" id="saveClipBtn">💾 Save to Library & Pads</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIBRARY TAB -->
+<div id="tab-library" class="hidden">
+  <div class="glass">
+    <div class="row between">
+      <strong>My Dialogue Library</strong>
+      <input type="text" id="searchLibrary" placeholder="Search title or Tamil text..." style="width:220px;" />
+    </div>
+    <div id="libraryList" style="margin-top:12px;"></div>
+  </div>
+</div>
+
+<!-- DJ LIVE MODE TAB -->
+<div id="tab-live" class="hidden">
+  <div class="glass">
+    <div class="row between">
+      <strong>🎛️ DJ Live Mode — 5D Soundboard</strong>
+      <span class="badge" id="padCountBadge">0 Pads</span>
+    </div>
+    <div class="pad-grid" id="padGrid"></div>
+  </div>
+</div>
+
+<!-- SETTINGS TAB -->
+<div id="tab-settings" class="hidden">
+  <div class="glass">
+    <strong>Settings & Backup</strong>
+    <p style="font-size:13px; color:var(--muted);">Export your saved dialogue metadata & transcripts as JSON backup, or clear local storage.</p>
+    <div class="row">
+      <button class="btn-5d" id="exportJsonBtn">⬇ Export Backup JSON</button>
+      <button class="btn-5d btn-red" id="clearLibBtn">🗑 Clear Library</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+let queue = [];
+let activeIdx = -1;
+let currentBuffer = null;
+let currentSource = null;
+let startTime = 0, endTime = 0;
+let library = JSON.parse(localStorage.getItem('dj_dialogue_lib_v1') || '[]');
+
+const $ = id => document.getElementById(id);
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = 'none', 2600);
+}
+function fmt(s) {
+  if (!isFinite(s) || s < 0) s = 0;
+  const m = Math.floor(s / 60), sec = (s % 60).toFixed(2).padStart(5, '0');
+  return `${String(m).padStart(2,'0')}:${sec}`;
+}
+
+// Tabs
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ['cutter','library','live','settings'].forEach(t => $('tab-'+t).classList.toggle('hidden', t !== btn.dataset.tab));
+    if (btn.dataset.tab === 'library') renderLibrary();
+    if (btn.dataset.tab === 'live') renderPads();
+  };
+});
+
+// Bulk Load (No strict filter)
+$('bulkLoadBtn').onclick = () => $('bulkFileInput').click();
+$('bulkFileInput').onchange = e => {
+  const files = Array.from(e.target.files || []);
+  addFilesToQueue(files);
+  e.target.value = '';
+};
+
+const dropZone = $('dropZone');
+dropZone.ondragover = e => e.preventDefault();
+dropZone.ondrop = e => {
+  e.preventDefault();
+  if (e.dataTransfer.files) addFilesToQueue(Array.from(e.dataTransfer.files));
+};
+
+function addFilesToQueue(files) {
+  if (!files.length) return;
+  files.forEach(f => queue.push({ name: f.name || 'Audio', file: f, status: 'Pending' }));
+  renderQueue();
+  toast(`Added ${files.length} file(s) to queue`);
+  if (activeIdx === -1) loadQueueItem(0);
+}
+
+$('loadToneBtn').onclick = () => {
+  const sr = audioCtx.sampleRate, len = sr * 2.5;
+  const buf = audioCtx.createBuffer(1, len, sr);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.sin(2 * Math.PI * 440 * i / sr) * Math.exp(-i / (sr * 1.2)) * 0.5;
+  queue.push({ name: 'DJ-Test-Tone.wav', buffer: buf, status: 'Ready' });
+  renderQueue();
+  loadQueueItem(queue.length - 1);
+  toast('Test tone loaded');
+};
+
+function renderQueue() {
+  $('queueCountBadge').textContent = `Queue: ${queue.length}`;
+  const strip = $('queueStrip'); strip.innerHTML = '';
+  queue.forEach((item, i) => {
+    const el = document.createElement('div');
+    el.className = 'q-item' + (i === activeIdx ? ' active' : '');
+    el.textContent = `${i+1}. ${item.name.slice(0,22)} (${item.status})`;
+    el.onclick = () => loadQueueItem(i);
+    strip.appendChild(el);
+  });
+}
+
+async function loadQueueItem(idx) {
+  if (idx < 0 || idx >= queue.length) return;
+  stopAudio();
+  activeIdx = idx;
+  const item = queue[idx];
+  item.status = 'Active';
+  $('activeFileName').textContent = item.name;
+  $('clipTitleInput').value = item.name.replace(/\.[^.]+$/, '');
+  try {
+    if (item.buffer) {
+      currentBuffer = item.buffer;
+    } else {
+      const ab = await item.file.arrayBuffer();
+      currentBuffer = await audioCtx.decodeAudioData(ab);
+    }
+    startTime = 0;
+    endTime = currentBuffer.duration;
+    $('startInput').value = startTime.toFixed(2);
+    $('endInput').value = endTime.toFixed(2);
+    $('durationBadge').textContent = fmt(currentBuffer.duration);
+    drawWaveform();
+    renderQueue();
+  } catch (err) {
+    item.status = 'Skipped';
+    renderQueue();
+    toast(`Could not decode ${item.name}`);
+  }
+}
+
+function drawWaveform() {
+  const c = $('waveform'), ctx = c.getContext('2d');
+  ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, c.width, c.height);
+  if (!currentBuffer) return;
+  const data = currentBuffer.getChannelData(0);
+  const step = Math.ceil(data.length / c.width), amp = c.height / 2;
+  const sx = (startTime / currentBuffer.duration) * c.width;
+  const ex = (endTime / currentBuffer.duration) * c.width;
+  ctx.fillStyle = 'rgba(56,189,248,0.16)';
+  ctx.fillRect(sx, 0, ex - sx, c.height);
+  ctx.fillStyle = '#38bdf8';
+  for (let i = 0; i < c.width; i++) {
+    let min = 1, max = -1;
+    for (let j = 0; j < step; j++) {
+      const v = data[i * step + j] || 0;
+      if (v < min) min = v; if (v > max) max = v;
+    }
+    ctx.fillRect(i, (1 + min) * amp, 1, Math.max(1, (max - min) * amp));
+  }
+  ctx.fillStyle = '#10b981'; ctx.fillRect(sx, 0, 3, c.height);
+  ctx.fillStyle = '#f97316'; ctx.fillRect(ex - 3, 0, 3, c.height);
+}
+
+function playSelection() {
+  if (!currentBuffer) return toast('Load an audio clip first');
+  stopAudio();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const src = audioCtx.createBufferSource();
+  const gain = audioCtx.createGain();
+  src.buffer = currentBuffer;
+  src.playbackRate.value = parseFloat($('speedSelect').value) || 1;
+  gain.gain.value = parseFloat($('gainSlider').value) || 1;
+  src.connect(gain); gain.connect(audioCtx.destination);
+  const dur = Math.max(0.05, endTime - startTime);
+  src.loop = $('loopChk').checked;
+  if (src.loop) { src.loopStart = startTime; src.loopEnd = endTime; src.start(0, startTime); }
+  else { src.start(0, startTime, dur); }
+  currentSource = src;
+}
+function stopAudio() {
+  if (currentSource) { try { currentSource.stop(); } catch(e){} currentSource = null; }
+}
+
+$('playSelBtn').onclick = playSelection;
+$('stopSelBtn').onclick = stopAudio;
+$('masterStopBtn').onclick = stopAudio;
+$('prevBtn').onclick = () => { if (activeIdx > 0) loadQueueItem(activeIdx - 1); else toast('First clip in queue'); };
+$('nextBtn').onclick = () => { if (activeIdx < queue.length - 1) loadQueueItem(activeIdx + 1); else toast('Last clip in queue'); };
+$('skipBtn').onclick = () => { if (activeIdx < queue.length - 1) loadQueueItem(activeIdx + 1); };
+$('removeBtn').onclick = () => {
+  if (activeIdx === -1) return;
+  queue.splice(activeIdx, 1);
+  if (queue.length === 0) { activeIdx = -1; currentBuffer = null; $('activeFileName').textContent = 'No audio loaded'; drawWaveform(); }
+  else loadQueueItem(Math.min(activeIdx, queue.length - 1));
+  renderQueue();
+};
+$('startInput').onchange = () => { startTime = Math.max(0, parseFloat($('startInput').value) || 0); drawWaveform(); };
+$('endInput').onchange = () => { endTime = Math.min(currentBuffer ? currentBuffer.duration : 0, parseFloat($('endInput').value) || 0); drawWaveform(); };
+$('setStartBtn').onclick = () => { $('startInput').value = startTime.toFixed(2); drawWaveform(); toast('Start updated'); };
+$('setEndBtn').onclick = () => { $('endInput').value = endTime.toFixed(2); drawWaveform(); toast('End updated'); };
+
+$('saveClipBtn').onclick = () => {
+  if (!currentBuffer) return toast('No audio loaded');
+  const title = $('clipTitleInput').value.trim() || $('activeFileName').textContent;
+  const entry = {
+    id: Date.now(),
+    title,
+    category: $('categorySelect').value,
+    transcript: $('transcriptTextarea').value.trim(),
+    start: startTime,
+    end: endTime
+  };
+  library.unshift(entry);
+  localStorage.setItem('dj_dialogue_lib_v1', JSON.stringify(library));
+  if (queue[activeIdx]) queue[activeIdx].status = 'Saved';
+  renderQueue();
+  toast(`Saved "${title}" to Library`);
+  if ($('autoLoadNext').checked && activeIdx < queue.length - 1) {
+    $('transcriptTextarea').value = '';
+    loadQueueItem(activeIdx + 1);
+  }
+};
+
+function renderLibrary() {
+  const q = ($('searchLibrary').value || '').toLowerCase();
+  const list = $('libraryList'); list.innerHTML = '';
+  const items = library.filter(i => i.title.toLowerCase().includes(q) || (i.transcript || '').toLowerCase().includes(q));
+  if (!items.length) { list.innerHTML = '<p style="color:var(--muted);">No saved dialogues yet.</p>'; return; }
+  items.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'glass';
+    row.style.marginBottom = '8px';
+    row.innerHTML = `<div class="row between"><strong>${item.title}</strong><span class="badge">${item.category}</span></div>
+      <p style="margin:6px 0; font-size:13px; color:#e2e8f0;">${item.transcript || '(No transcript)'}</p>
+      <small style="color:var(--muted);">${fmt(item.start)} → ${fmt(item.end)}</small>`;
+    list.appendChild(row);
+  });
+}
+$('searchLibrary').oninput = renderLibrary;
+
+function renderPads() {
+  $('padCountBadge').textContent = `${library.length} Pads`;
+  const grid = $('padGrid'); grid.innerHTML = '';
+  if (!library.length) { grid.innerHTML = '<p style="color:var(--muted);">Save clips in the Cutter tab to populate your 5D DJ Pads.</p>'; return; }
+  library.forEach(item => {
+    const pad = document.createElement('button');
+    pad.className = 'dj-pad';
+    pad.innerHTML = `<strong>${item.title.slice(0,24)}</strong><small style="color:#bae6fd;">${item.category} • ${fmt(item.end - item.start)}</small>`;
+    pad.onclick = () => toast(`Pad triggered: ${item.title}`);
+    grid.appendChild(pad);
+  });
+}
+
+$('exportJsonBtn').onclick = () => {
+  const blob = new Blob([JSON.stringify(library, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'smart-dj-dialogue-backup.json'; a.click();
+};
+$('clearLibBtn').onclick = () => {
+  if (confirm('Clear all saved dialogues?')) { library = []; localStorage.removeItem('dj_dialogue_lib_v1'); renderLibrary(); toast('Library cleared'); }
+};
+</script>
+</body>
+</html>
