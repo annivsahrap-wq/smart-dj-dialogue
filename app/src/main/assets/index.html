@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Smart DJ Dialogue — 5D Audio Studio v1.0.3</title>
+<title>Smart DJ Dialogue — 5D Audio Studio v1.0.4</title>
 <style>
   :root {
     --bg: #070b14;
@@ -111,7 +111,7 @@
       </div>
     </div>
     <div class="row">
-      <span class="badge">● Offline Ready • v1.0.3</span>
+      <span class="badge">● Offline Ready • v1.0.4</span>
       <button class="btn-5d btn-red" id="masterStopBtn">■ MASTER STOP</button>
     </div>
   </div>
@@ -216,10 +216,27 @@
 <div id="tab-live" class="hidden">
   <div class="glass">
     <div class="row between">
-      <strong>🎛️ DJ Live Mode — 5D Soundboard (Real Offline Audio)</strong>
+      <strong>🎛️ DJ Live Mode — 5D Soundboard &amp; FX Deck</strong>
       <div class="row">
         <select id="padFolderFilter"></select>
         <span class="badge" id="padCountBadge">0 Pads</span>
+      </div>
+    </div>
+    <div class="glass" style="margin-top:10px; background:rgba(8,15,32,0.85);">
+      <div class="row between" style="margin-bottom:8px;">
+        <strong style="font-size:13px; color:#38bdf8;">⚡ Live DJ FX Deck</strong>
+        <span class="badge" id="fxStatusBadge">Normal • 1.00×</span>
+      </div>
+      <div class="row" style="gap:12px;">
+        <label style="font-size:12px;">Pitch / Speed <input type="range" id="djSpeedSlider" min="0.5" max="1.8" step="0.05" value="1" /> <span id="djSpeedVal">1.00×</span></label>
+        <label style="font-size:12px;">Pad Vol <input type="range" id="djVolSlider" min="0" max="2" step="0.05" value="1" /></label>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn-5d btn-dark" id="fxEchoBtn">🔊 Echo / Delay: OFF</button>
+        <button class="btn-5d btn-dark" id="fxSlowBtn">🐢 Slow-Mo (0.65×)</button>
+        <button class="btn-5d btn-dark" id="fxRepeatBtn">🔁 Repeat: OFF</button>
+        <button class="btn-5d btn-orange" id="fxShutterBtn">⚡ Shutter Stutter</button>
+        <button class="btn-5d btn-red" id="fxStopBtn">■ Kill FX / Stop</button>
       </div>
     </div>
     <div class="pad-grid" id="padGrid"></div>
@@ -317,7 +334,45 @@ $('newFolderBtn').onclick = () => {
   if (!folders.includes(clean)) {
     folders.push(clean);
     localStorage.setItem('dj_folders_v3', JSON.stringify(folders));
-    renderFolders();
+    if ($('djSpeedSlider')) $('djSpeedSlider').oninput = () => {
+  updateFxBadge();
+  if (currentSource) currentSource.playbackRate.value = parseFloat($('djSpeedSlider').value || '1');
+};
+if ($('fxEchoBtn')) $('fxEchoBtn').onclick = () => {
+  djEchoOn = !djEchoOn;
+  $('fxEchoBtn').textContent = '🔊 Echo / Delay: ' + (djEchoOn ? 'ON' : 'OFF');
+  $('fxEchoBtn').classList.toggle('btn-green', djEchoOn);
+  $('fxEchoBtn').classList.toggle('btn-dark', !djEchoOn);
+  updateFxBadge();
+};
+if ($('fxRepeatBtn')) $('fxRepeatBtn').onclick = () => {
+  djRepeatOn = !djRepeatOn;
+  $('fxRepeatBtn').textContent = '🔁 Repeat: ' + (djRepeatOn ? 'ON' : 'OFF');
+  $('fxRepeatBtn').classList.toggle('btn-green', djRepeatOn);
+  $('fxRepeatBtn').classList.toggle('btn-dark', !djRepeatOn);
+  if (currentSource) currentSource.loop = djRepeatOn;
+  updateFxBadge();
+};
+if ($('fxSlowBtn')) $('fxSlowBtn').onclick = () => {
+  const s = $('djSpeedSlider');
+  const next = parseFloat(s.value) <= 0.7 ? '1' : '0.65';
+  s.value = next;
+  if (currentSource) currentSource.playbackRate.value = parseFloat(next);
+  updateFxBadge();
+  toast(next === '0.65' ? 'Slow-Mo 0.65× ON' : 'Normal Speed 1.00×');
+};
+if ($('fxShutterBtn')) $('fxShutterBtn').onclick = () => {
+  if (!lastPadBlob) return toast('Tap a 5D Pad first to stutter');
+  if (djShutterTimer) { clearInterval(djShutterTimer); djShutterTimer = null; toast('Shutter stopped'); return; }
+  let count = 0;
+  djShutterTimer = setInterval(() => {
+    if (count++ >= 6) { clearInterval(djShutterTimer); djShutterTimer = null; return; }
+    playBlobAudio(lastPadBlob);
+  }, 160);
+  toast('Shutter Stutter!');
+};
+if ($('fxStopBtn')) $('fxStopBtn').onclick = () => { stopDjAll(); toast('All audio stopped'); };
+renderFolders();
   }
   $('categorySelect').value = clean;
   toast(`Folder "${clean}" ready`);
@@ -510,13 +565,41 @@ function playSelection() {
 }
 function stopAudio() { if (currentSource) { try { currentSource.stop(); } catch(e){} currentSource = null; } }
 
+let djEchoOn = false, djRepeatOn = false, djShutterTimer = null, lastPadBlob = null;
+function updateFxBadge() {
+  const spd = parseFloat($('djSpeedSlider')?.value || '1').toFixed(2);
+  if ($('djSpeedVal')) $('djSpeedVal').textContent = spd + '×';
+  const tags = [spd + '×'];
+  if (djEchoOn) tags.push('ECHO');
+  if (djRepeatOn) tags.push('REPEAT');
+  if ($('fxStatusBadge')) $('fxStatusBadge').textContent = tags.join(' • ');
+}
+function stopDjAll() {
+  if (djShutterTimer) { clearInterval(djShutterTimer); djShutterTimer = null; }
+  stopAudio();
+}
 async function playBlobAudio(blob) {
-  stopAudio(); if (audioCtx.state === 'suspended') audioCtx.resume();
+  lastPadBlob = blob;
+  stopDjAll(); if (audioCtx.state === 'suspended') audioCtx.resume();
   try {
     const ab = await blob.arrayBuffer();
     const buf = await audioCtx.decodeAudioData(ab);
     const src = audioCtx.createBufferSource();
-    src.buffer = buf; src.connect(audioCtx.destination); src.start(0);
+    src.buffer = buf;
+    src.playbackRate.value = parseFloat($('djSpeedSlider')?.value || '1');
+    src.loop = djRepeatOn;
+    const gain = audioCtx.createGain();
+    gain.gain.value = parseFloat($('djVolSlider')?.value || '1');
+    src.connect(gain);
+    if (djEchoOn) {
+      const delay = audioCtx.createDelay(); delay.delayTime.value = 0.28;
+      const fb = audioCtx.createGain(); fb.gain.value = 0.42;
+      gain.connect(audioCtx.destination);
+      gain.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(audioCtx.destination);
+    } else {
+      gain.connect(audioCtx.destination);
+    }
+    src.start(0);
     currentSource = src;
   } catch(e) { toast('Playback error'); }
 }
