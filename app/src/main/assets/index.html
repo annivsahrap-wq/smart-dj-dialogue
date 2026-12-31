@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Smart DJ Dialogue — 5D Audio Studio</title>
+<title>Smart DJ Dialogue — 5D Audio Studio v1.0.3</title>
 <style>
   :root {
     --bg: #070b14;
-    --card: rgba(15, 23, 42, 0.78);
-    --card-border: rgba(56, 189, 248, 0.28);
+    --card: rgba(15, 23, 42, 0.82);
+    --card-border: rgba(56, 189, 248, 0.30);
     --cyan: #38bdf8;
     --orange: #f97316;
     --emerald: #10b981;
@@ -18,184 +18,84 @@
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    margin: 0; font-family: 'Segoe UI', system-ui, sans-serif;
     background: radial-gradient(circle at 15% 10%, #1e1b4b 0%, #0b1120 45%, #050811 100%);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 12px;
-    padding-bottom: 180px;
+    color: var(--text); min-height: 100vh; padding: 12px; padding-bottom: 180px;
   }
   .glass {
-    background: var(--card);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
+    background: var(--card); backdrop-filter: blur(14px);
+    border: 1px solid var(--card-border); border-radius: 16px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
-    padding: 14px;
-    margin-bottom: 12px;
+    padding: 14px; margin-bottom: 12px;
   }
-  .header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .header, .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .between { justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 10px; }
   .logo-badge {
-    width: 44px; height: 44px;
-    border-radius: 50%;
+    width: 44px; height: 44px; border-radius: 50%;
     background: linear-gradient(135deg, #0ea5e9, #1e1b4b 55%, #f97316);
     display: flex; align-items: center; justify-content: center;
     font-weight: 900; font-size: 16px; color: #fff;
-    box-shadow: 0 0 16px rgba(56,189,248,0.55), inset 0 2px 4px rgba(255,255,255,0.4);
-    border: 2px solid rgba(255,255,255,0.35);
+    box-shadow: 0 0 16px rgba(56,189,248,0.55); border: 2px solid rgba(255,255,255,0.35);
   }
-  .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; }
+  .brand h1 { margin: 0; font-size: 18px; }
   .brand small { color: var(--muted); font-size: 11px; display: block; }
   .btn-5d {
-    border: 1px solid rgba(255,255,255,0.28);
-    border-radius: 12px;
-    padding: 10px 14px;
-    font-weight: 700;
-    font-size: 13px;
-    color: #fff;
-    cursor: pointer;
-    background: linear-gradient(180deg, rgba(56,189,248,0.95) 0%, rgba(2,132,199,0.95) 100%);
-    box-shadow: 0 5px 0 #075985, 0 8px 18px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.55);
-    transition: transform 0.08s, box-shadow 0.08s;
-    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid rgba(255,255,255,0.28); border-radius: 12px;
+    padding: 9px 13px; font-weight: 700; font-size: 13px; color: #fff; cursor: pointer;
+    background: linear-gradient(180deg, rgba(56,189,248,0.95), rgba(2,132,199,0.95));
+    box-shadow: 0 4px 0 #075985, 0 6px 14px rgba(0,0,0,0.4);
+    display: inline-flex; align-items: center; gap: 5px;
   }
-  .btn-5d:active {
-    transform: translateY(3px);
-    box-shadow: 0 2px 0 #075985, 0 3px 8px rgba(0,0,0,0.4);
-  }
-  .btn-orange {
-    background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
-    box-shadow: 0 5px 0 #9a3412, 0 8px 18px rgba(249,115,22,0.35), inset 0 1px 1px rgba(255,255,255,0.5);
-  }
-  .btn-orange:active { box-shadow: 0 2px 0 #9a3412; }
-  .btn-green {
-    background: linear-gradient(180deg, #34d399 0%, #059669 100%);
-    box-shadow: 0 5px 0 #065f46, 0 8px 18px rgba(16,185,129,0.35), inset 0 1px 1px rgba(255,255,255,0.5);
-  }
-  .btn-green:active { box-shadow: 0 2px 0 #065f46; }
-  .btn-red {
-    background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
-    box-shadow: 0 5px 0 #991b1b, 0 8px 18px rgba(239,68,68,0.35), inset 0 1px 1px rgba(255,255,255,0.5);
-  }
-  .btn-red:active { box-shadow: 0 2px 0 #991b1b; }
-  .btn-dark {
-    background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
-    box-shadow: 0 5px 0 #0f172a, 0 6px 14px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.2);
-  }
-  .btn-dark:active { box-shadow: 0 2px 0 #0f172a; }
-  .tabs {
-    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
-  }
+  .btn-5d:active { transform: translateY(2px); box-shadow: 0 2px 0 #075985; }
+  .btn-orange { background: linear-gradient(180deg, #fb923c, #ea580c); box-shadow: 0 4px 0 #9a3412; }
+  .btn-green { background: linear-gradient(180deg, #34d399, #059669); box-shadow: 0 4px 0 #065f46; }
+  .btn-red { background: linear-gradient(180deg, #f87171, #dc2626); box-shadow: 0 4px 0 #991b1b; }
+  .btn-dark { background: linear-gradient(180deg, #334155, #1e293b); box-shadow: 0 4px 0 #0f172a; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .tab { opacity: 0.78; }
-  .tab.active {
-    opacity: 1;
-    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-    box-shadow: 0 5px 0 #075985, 0 0 16px rgba(56,189,248,0.55);
-  }
+  .tab.active { opacity: 1; background: linear-gradient(180deg, #38bdf8, #0284c7); box-shadow: 0 4px 0 #075985, 0 0 14px rgba(56,189,248,0.5); }
   .tip-banner {
-    background: rgba(56,189,248,0.12);
-    border: 1px dashed rgba(56,189,248,0.5);
-    border-radius: 10px;
-    padding: 8px 12px;
-    font-size: 12px;
-    color: #bae6fd;
-    margin-top: 10px;
+    background: rgba(56,189,248,0.12); border: 1px dashed rgba(56,189,248,0.5);
+    border-radius: 10px; padding: 8px 12px; font-size: 12px; color: #bae6fd; margin-top: 10px;
   }
-  .queue-strip {
-    display: flex; gap: 8px; overflow-x: auto; padding: 8px 2px; margin-top: 8px;
-  }
+  .queue-strip { display: flex; gap: 8px; overflow-x: auto; padding: 8px 2px; margin-top: 8px; }
   .q-item {
-    flex: 0 0 auto;
-    padding: 8px 12px;
-    border-radius: 10px;
-    background: rgba(30,41,59,0.85);
-    border: 1px solid rgba(148,163,184,0.25);
-    font-size: 12px;
-    cursor: pointer;
-    white-space: nowrap;
+    flex: 0 0 auto; padding: 7px 11px; border-radius: 10px; font-size: 12px; cursor: pointer;
+    background: rgba(30,41,59,0.85); border: 1px solid rgba(148,163,184,0.25); white-space: nowrap;
   }
-  .q-item.active {
-    border-color: var(--cyan);
-    background: rgba(2,132,199,0.35);
-    box-shadow: 0 0 12px rgba(56,189,248,0.35);
-  }
-  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .between { justify-content: space-between; }
+  .q-item.active { border-color: var(--cyan); background: rgba(2,132,199,0.35); }
   .badge {
-    background: rgba(56,189,248,0.18);
-    border: 1px solid rgba(56,189,248,0.4);
-    color: #7dd3fc;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
+    background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.4);
+    color: #7dd3fc; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
   }
   canvas#waveform {
-    width: 100%; height: 150px;
-    background: #060a14;
-    border-radius: 12px;
-    border: 1px solid rgba(56,189,248,0.25);
-    display: block;
-    margin: 10px 0;
-    cursor: crosshair;
+    width: 100%; height: 150px; background: #060a14; border-radius: 12px;
+    border: 1px solid rgba(56,189,248,0.25); display: block; margin: 10px 0; cursor: crosshair;
   }
   input[type="number"], input[type="text"], select, textarea {
-    background: rgba(15,23,42,0.9);
-    border: 1px solid rgba(148,163,184,0.35);
-    color: var(--text);
-    border-radius: 10px;
-    padding: 8px 10px;
-    font-size: 14px;
-    outline: none;
+    background: rgba(15,23,42,0.92); border: 1px solid rgba(148,163,184,0.38);
+    color: var(--text); border-radius: 10px; padding: 8px 10px; font-size: 14px; outline: none;
   }
   textarea#transcriptTextarea {
-    width: 100%;
-    min-height: 90px;
-    margin-top: 10px;
-    scroll-margin-bottom: 160px;
-    font-size: 15px;
-    line-height: 1.45;
+    width: 100%; min-height: 90px; margin-top: 10px;
+    scroll-margin-bottom: 160px; font-size: 15px; line-height: 1.45;
   }
-  .pad-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-    gap: 12px;
-    margin-top: 12px;
-  }
+  .pad-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
   .dj-pad {
-    min-height: 92px;
-    border-radius: 14px;
-    padding: 12px;
-    text-align: left;
-    border: 1px solid rgba(255,255,255,0.25);
-    color: #fff;
-    cursor: pointer;
-    background: linear-gradient(145deg, rgba(14,165,233,0.85), rgba(30,27,75,0.95));
-    box-shadow: 0 6px 0 #0c4a6e, 0 10px 20px rgba(0,0,0,0.45), inset 0 1px 2px rgba(255,255,255,0.4);
+    min-height: 96px; border-radius: 14px; padding: 12px; text-align: left;
+    border: 1px solid rgba(255,255,255,0.25); color: #fff; cursor: pointer;
+    background: linear-gradient(145deg, rgba(14,165,233,0.88), rgba(30,27,75,0.95));
+    box-shadow: 0 5px 0 #0c4a6e, 0 8px 16px rgba(0,0,0,0.45);
     display: flex; flex-direction: column; justify-content: space-between;
   }
-  .dj-pad:active { transform: translateY(3px); box-shadow: 0 3px 0 #0c4a6e; }
+  .dj-pad:active { transform: translateY(3px); box-shadow: 0 2px 0 #0c4a6e; }
   .hidden { display: none !important; }
   #toast {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
     background: rgba(15,23,42,0.95); border: 1px solid var(--cyan);
-    color: #fff; padding: 10px 18px; border-radius: 999px;
-    font-size: 13px; font-weight: 600; z-index: 9999;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
-    display: none;
+    color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px;
+    font-weight: 600; z-index: 9999; display: none;
   }
 </style>
 </head>
@@ -207,18 +107,18 @@
       <div class="logo-badge">DJ</div>
       <div>
         <h1>Smart DJ Dialogue</h1>
-        <small>5D Tamil Audio Cutter, Live Transcribe & Soundboard Studio</small>
+        <small>5D Tamil Audio Cutter, Live Transcribe & Offline Soundboard</small>
       </div>
     </div>
     <div class="row">
-      <span class="badge">● Offline Ready • v1.0.2</span>
+      <span class="badge">● Offline Ready • v1.0.3</span>
       <button class="btn-5d btn-red" id="masterStopBtn">■ MASTER STOP</button>
     </div>
   </div>
   <div class="tabs">
     <button class="btn-5d btn-dark tab active" data-tab="cutter">Audio Cutter & Transcribe</button>
     <button class="btn-5d btn-dark tab" data-tab="library">My Dialogue Library</button>
-    <button class="btn-5d btn-dark tab" data-tab="live">DJ Live Mode</button>
+    <button class="btn-5d btn-dark tab" data-tab="live">DJ Live Mode (5D Pads)</button>
     <button class="btn-5d btn-dark tab" data-tab="settings">Settings & Backup</button>
   </div>
 </div>
@@ -234,15 +134,15 @@
         <span class="badge" id="queueCountBadge">Queue: 0</span>
       </div>
       <div class="row">
+        <button class="btn-5d btn-dark" id="undoBtn">↶ Undo</button>
+        <button class="btn-5d btn-dark" id="redoBtn">↷ Redo</button>
         <button class="btn-5d btn-dark" id="skipBtn">Skip</button>
         <button class="btn-5d btn-red" id="removeBtn">Remove</button>
-        <label style="font-size:12px; display:flex; align-items:center; gap:4px;">
-          <input type="checkbox" id="autoLoadNext" checked /> Auto-load next after Save
-        </label>
+        <label style="font-size:12px;"><input type="checkbox" id="autoLoadNext" checked /> Auto-next</label>
       </div>
     </div>
     <div class="tip-banner">
-      <strong>Android tip:</strong> Tap <strong>+ Add Audio Files (Bulk)</strong> → open your folder → long-press 1 file → <strong>Select All</strong> → tap <strong>Select</strong> (top-right). No strict filter is used so all clips load.
+      <strong>Android tip:</strong> Tap <strong>+ Add Audio Files (Bulk)</strong> → open folder → long-press 1 file → <strong>Select All</strong> → tap <strong>Select</strong>.
     </div>
     <div class="queue-strip" id="queueStrip"></div>
   </div>
@@ -252,19 +152,19 @@
       <div class="row">
         <strong id="activeFileName">No audio loaded</strong>
         <span class="badge" id="durationBadge">00:00.00</span>
-        <span class="badge" id="playheadBadge">Playhead: 00:00.00</span>
       </div>
       <div class="row">
-        <label style="font-size:12px;">Zoom <input type="range" id="zoomSlider" min="1" max="8" step="0.5" value="1" /></label>
+        <button class="btn-5d btn-dark" id="fadeInBtn">Fade In (0.4s)</button>
+        <button class="btn-5d btn-dark" id="fadeOutBtn">Fade Out (0.4s)</button>
       </div>
     </div>
     <canvas id="waveform" width="1000" height="150"></canvas>
     <div class="row between">
       <div class="row">
-        <button class="btn-5d btn-dark" id="setStartBtn">Set Start (S)</button>
-        <button class="btn-5d btn-dark" id="setEndBtn">Set End (E)</button>
-        <label style="font-size:12px;">START <input type="number" id="startInput" step="0.05" value="0" style="width:76px;" />s</label>
-        <label style="font-size:12px;">END <input type="number" id="endInput" step="0.05" value="0" style="width:76px;" />s</label>
+        <button class="btn-5d btn-dark" id="setStartBtn">Set Start</button>
+        <button class="btn-5d btn-dark" id="setEndBtn">Set End</button>
+        <label style="font-size:12px;">START <input type="number" id="startInput" step="0.05" value="0" style="width:74px;" />s</label>
+        <label style="font-size:12px;">END <input type="number" id="endInput" step="0.05" value="0" style="width:74px;" />s</label>
       </div>
       <div class="row">
         <label style="font-size:12px;">Gain <input type="range" id="gainSlider" min="0" max="2" step="0.1" value="1" /></label>
@@ -273,34 +173,27 @@
     </div>
   </div>
 
-  <!-- LIVE TRANSCRIBE BAR WITH PREV / NEXT RIGHT NEXT TO PLAY / STOP -->
+  <!-- LIVE TRANSCRIBE & CUSTOM FOLDER SAVE -->
   <div class="glass">
     <div class="row between" style="margin-bottom:8px;">
-      <strong>🎙️ Live Transcribe (Gboard-Safe Tamil Voice Typing)</strong>
-      <span class="badge">Use Headphones + Repeat Aloud for Best Accuracy</span>
+      <strong>🎙️ Live Transcribe (Voice Button + Gboard-Safe Tamil Box)</strong>
+      <button class="btn-5d btn-orange" id="voiceBtn">🎙️ Start Voice Transcribe</button>
     </div>
     <div class="row">
       <button class="btn-5d btn-dark" id="prevBtn">← Prev</button>
       <button class="btn-5d btn-green" id="playSelBtn">▶ Play Selection</button>
       <button class="btn-5d btn-red" id="stopSelBtn">■ Stop</button>
       <button class="btn-5d btn-dark" id="nextBtn">Next →</button>
-      <label style="font-size:13px; display:flex; align-items:center; gap:5px; margin-left:6px;">
-        <input type="checkbox" id="loopChk" /> 🔁 Loop
-      </label>
+      <label style="font-size:13px;"><input type="checkbox" id="loopChk" /> 🔁 Loop</label>
     </div>
-    <textarea id="transcriptTextarea" placeholder="Tap here, press Gboard mic icon, and speak/transcribe the Tamil dialogue..."></textarea>
+    <textarea id="transcriptTextarea" placeholder="Tap Start Voice Transcribe (Tamil/English) OR tap here and use Gboard mic icon..."></textarea>
     <div class="row between" style="margin-top:10px;">
       <div class="row">
-        <input type="text" id="clipTitleInput" placeholder="Clip Title (optional)" style="width:180px;" />
-        <select id="categorySelect">
-          <option value="Comedy">Comedy</option>
-          <option value="Mass">Mass</option>
-          <option value="Action">Action</option>
-          <option value="BGM">BGM</option>
-          <option value="Custom">Custom</option>
-        </select>
+        <input type="text" id="clipTitleInput" placeholder="Clip Title" style="width:165px;" />
+        <select id="categorySelect"></select>
+        <button class="btn-5d btn-dark" id="newFolderBtn">+ New Folder</button>
       </div>
-      <button class="btn-5d btn-orange" id="saveClipBtn">💾 Save to Library & Pads</button>
+      <button class="btn-5d btn-orange" id="saveClipBtn">💾 Save Offline to Library & Pads</button>
     </div>
   </div>
 </div>
@@ -309,8 +202,11 @@
 <div id="tab-library" class="hidden">
   <div class="glass">
     <div class="row between">
-      <strong>My Dialogue Library</strong>
-      <input type="text" id="searchLibrary" placeholder="Search title or Tamil text..." style="width:220px;" />
+      <strong>My Dialogue Library (Offline Audio Stored)</strong>
+      <div class="row">
+        <select id="filterFolderSelect"></select>
+        <input type="text" id="searchLibrary" placeholder="Search title or Tamil text..." style="width:200px;" />
+      </div>
     </div>
     <div id="libraryList" style="margin-top:12px;"></div>
   </div>
@@ -320,8 +216,11 @@
 <div id="tab-live" class="hidden">
   <div class="glass">
     <div class="row between">
-      <strong>🎛️ DJ Live Mode — 5D Soundboard</strong>
-      <span class="badge" id="padCountBadge">0 Pads</span>
+      <strong>🎛️ DJ Live Mode — 5D Soundboard (Real Offline Audio)</strong>
+      <div class="row">
+        <select id="padFolderFilter"></select>
+        <span class="badge" id="padCountBadge">0 Pads</span>
+      </div>
     </div>
     <div class="pad-grid" id="padGrid"></div>
   </div>
@@ -331,10 +230,10 @@
 <div id="tab-settings" class="hidden">
   <div class="glass">
     <strong>Settings & Backup</strong>
-    <p style="font-size:13px; color:var(--muted);">Export your saved dialogue metadata & transcripts as JSON backup, or clear local storage.</p>
+    <p style="font-size:13px; color:var(--muted);">Custom folders and saved transcripts are backed up here. Actual audio cuts are stored offline in IndexedDB.</p>
     <div class="row">
-      <button class="btn-5d" id="exportJsonBtn">⬇ Export Backup JSON</button>
-      <button class="btn-5d btn-red" id="clearLibBtn">🗑 Clear Library</button>
+      <button class="btn-5d" id="exportJsonBtn">⬇ Export Metadata JSON</button>
+      <button class="btn-5d btn-red" id="clearLibBtn">🗑 Clear Library & Pads</button>
     </div>
   </div>
 </div>
@@ -343,12 +242,11 @@
 
 <script>
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-let queue = [];
-let activeIdx = -1;
-let currentBuffer = null;
-let currentSource = null;
-let startTime = 0, endTime = 0;
-let library = JSON.parse(localStorage.getItem('dj_dialogue_lib_v1') || '[]');
+let queue = [], activeIdx = -1, currentBuffer = null, currentSource = null;
+let startTime = 0, endTime = 0, undoStack = [], redoStack = [];
+let folders = JSON.parse(localStorage.getItem('dj_folders_v3') || '["Vadivelu","Mass","Comedy","Action","BGM","Custom"]');
+let library = [];
+let db = null;
 
 const $ = id => document.getElementById(id);
 function toast(msg) {
@@ -361,6 +259,166 @@ function fmt(s) {
   return `${String(m).padStart(2,'0')}:${sec}`;
 }
 
+// IndexedDB for real offline audio storage
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('SmartDJDialogueDB_v3', 1);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('clips')) d.createObjectStore('clips', { keyPath: 'id' });
+    };
+    req.onsuccess = e => { db = e.target.result; resolve(db); };
+    req.onerror = e => reject(e);
+  });
+}
+async function loadAllClipsFromDB() {
+  if (!db) await openDB();
+  return new Promise(res => {
+    const tx = db.transaction('clips', 'readonly');
+    const req = tx.objectStore('clips').getAll();
+    req.onsuccess = () => { library = (req.result || []).sort((a,b) => b.id - a.id); res(library); };
+    req.onerror = () => res([]);
+  });
+}
+async function saveClipToDB(entry) {
+  if (!db) await openDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction('clips', 'readwrite');
+    tx.objectStore('clips').put(entry);
+    tx.oncomplete = () => res();
+    tx.onerror = e => rej(e);
+  });
+}
+async function deleteClipFromDB(id) {
+  if (!db) await openDB();
+  return new Promise(res => {
+    const tx = db.transaction('clips', 'readwrite');
+    tx.objectStore('clips').delete(id);
+    tx.oncomplete = () => res();
+  });
+}
+
+// Custom Folders
+function renderFolders() {
+  const cat = $('categorySelect'), flt = $('filterFolderSelect'), pfl = $('padFolderFilter');
+  const prevCat = cat.value;
+  cat.innerHTML = ''; flt.innerHTML = '<option value="ALL">All Folders</option>'; pfl.innerHTML = '<option value="ALL">All Folders</option>';
+  folders.forEach(f => {
+    [cat, flt, pfl].forEach(sel => {
+      const o = document.createElement('option'); o.value = f; o.textContent = f; sel.appendChild(o);
+    });
+  });
+  if (folders.includes(prevCat)) cat.value = prevCat;
+}
+$('newFolderBtn').onclick = () => {
+  const name = prompt('Enter new folder / library name (e.g. Goundamani, Party Drops):');
+  if (!name || !name.trim()) return;
+  const clean = name.trim();
+  if (!folders.includes(clean)) {
+    folders.push(clean);
+    localStorage.setItem('dj_folders_v3', JSON.stringify(folders));
+    renderFolders();
+  }
+  $('categorySelect').value = clean;
+  toast(`Folder "${clean}" ready`);
+};
+
+// Undo / Redo for audio edits
+function pushUndo() {
+  if (!currentBuffer) return;
+  const copy = audioCtx.createBuffer(currentBuffer.numberOfChannels, currentBuffer.length, currentBuffer.sampleRate);
+  for (let c = 0; c < currentBuffer.numberOfChannels; c++) copy.getChannelData(c).set(currentBuffer.getChannelData(c));
+  undoStack.push({ buffer: copy, start: startTime, end: endTime });
+  if (undoStack.length > 6) undoStack.shift();
+  redoStack = [];
+}
+$('undoBtn').onclick = () => {
+  if (!undoStack.length) return toast('Nothing to undo');
+  redoStack.push({ buffer: currentBuffer, start: startTime, end: endTime });
+  const prev = undoStack.pop();
+  currentBuffer = prev.buffer; startTime = prev.start; endTime = prev.end;
+  $('startInput').value = startTime.toFixed(2); $('endInput').value = endTime.toFixed(2);
+  drawWaveform(); toast('Undone');
+};
+$('redoBtn').onclick = () => {
+  if (!redoStack.length) return toast('Nothing to redo');
+  undoStack.push({ buffer: currentBuffer, start: startTime, end: endTime });
+  const nxt = redoStack.pop();
+  currentBuffer = nxt.buffer; startTime = nxt.start; endTime = nxt.end;
+  $('startInput').value = startTime.toFixed(2); $('endInput').value = endTime.toFixed(2);
+  drawWaveform(); toast('Redone');
+};
+
+// Fade In / Fade Out
+$('fadeInBtn').onclick = () => {
+  if (!currentBuffer) return toast('Load audio first');
+  pushUndo();
+  const sr = currentBuffer.sampleRate, s0 = Math.floor(startTime * sr), len = Math.min(Math.floor(0.4 * sr), Math.floor((endTime - startTime) * sr));
+  for (let c = 0; c < currentBuffer.numberOfChannels; c++) {
+    const d = currentBuffer.getChannelData(c);
+    for (let i = 0; i < len && s0 + i < d.length; i++) d[s0 + i] *= (i / len);
+  }
+  drawWaveform(); toast('Fade In applied');
+};
+$('fadeOutBtn').onclick = () => {
+  if (!currentBuffer) return toast('Load audio first');
+  pushUndo();
+  const sr = currentBuffer.sampleRate, e0 = Math.floor(endTime * sr), len = Math.min(Math.floor(0.4 * sr), Math.floor((endTime - startTime) * sr));
+  for (let c = 0; c < currentBuffer.numberOfChannels; c++) {
+    const d = currentBuffer.getChannelData(c);
+    for (let i = 0; i < len && e0 - i >= 0; i++) d[e0 - i] *= (i / len);
+  }
+  drawWaveform(); toast('Fade Out applied');
+};
+
+// Encode AudioBuffer slice to WAV Blob for IndexedDB offline playback
+function bufferToWavBlob(buf, sSec, eSec) {
+  const sr = buf.sampleRate;
+  const sIdx = Math.max(0, Math.floor(sSec * sr));
+  const eIdx = Math.min(buf.length, Math.floor(eSec * sr));
+  const numFrames = Math.max(1, eIdx - sIdx);
+  const numCh = buf.numberOfChannels;
+  const dataBytes = numFrames * numCh * 2;
+  const ab = new ArrayBuffer(44 + dataBytes);
+  const v = new DataView(ab);
+  const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  ws(0,'RIFF'); v.setUint32(4, 36 + dataBytes, true); ws(8,'WAVE'); ws(12,'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, numCh, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * numCh * 2, true);
+  v.setUint16(32, numCh * 2, true); v.setUint16(34, 16, true);
+  ws(36,'data'); v.setUint32(40, dataBytes, true);
+  let offset = 44;
+  for (let i = 0; i < numFrames; i++) {
+    for (let c = 0; c < numCh; c++) {
+      let sample = buf.getChannelData(c)[sIdx + i] || 0;
+      sample = Math.max(-1, Math.min(1, sample));
+      v.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
+      offset += 2;
+    }
+  }
+  return new Blob([ab], { type: 'audio/wav' });
+}
+
+// Built-in Voice Transcribe Button
+let recognition = null, isListening = false;
+$('voiceBtn').onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return toast('Tap inside text box & use Gboard mic icon');
+  if (isListening && recognition) { recognition.stop(); return; }
+  recognition = new SR();
+  recognition.lang = 'ta-IN';
+  recognition.continuous = true;
+  recognition.interimResults = false;
+  recognition.onstart = () => { isListening = true; $('voiceBtn').textContent = '⏹ Stop Voice'; toast('Listening (Tamil ta-IN)...'); };
+  recognition.onresult = e => {
+    const txt = Array.from(e.results).map(r => r[0].transcript).join(' ');
+    $('transcriptTextarea').value = ($('transcriptTextarea').value + ' ' + txt).trim();
+  };
+  recognition.onerror = () => toast('Use Gboard mic icon if WebView blocks speech API');
+  recognition.onend = () => { isListening = false; $('voiceBtn').textContent = '🎙️ Start Voice Transcribe'; };
+  recognition.start();
+};
+
 // Tabs
 document.querySelectorAll('.tab').forEach(btn => {
   btn.onclick = () => {
@@ -372,38 +430,23 @@ document.querySelectorAll('.tab').forEach(btn => {
   };
 });
 
-// Bulk Load (No strict filter)
+// Bulk Load
 $('bulkLoadBtn').onclick = () => $('bulkFileInput').click();
 $('bulkFileInput').onchange = e => {
   const files = Array.from(e.target.files || []);
-  addFilesToQueue(files);
+  if (files.length) {
+    files.forEach(f => queue.push({ name: f.name || 'Audio', file: f, status: 'Pending' }));
+    renderQueue(); toast(`Added ${files.length} file(s)`);
+    if (activeIdx === -1) loadQueueItem(0);
+  }
   e.target.value = '';
 };
-
-const dropZone = $('dropZone');
-dropZone.ondragover = e => e.preventDefault();
-dropZone.ondrop = e => {
-  e.preventDefault();
-  if (e.dataTransfer.files) addFilesToQueue(Array.from(e.dataTransfer.files));
-};
-
-function addFilesToQueue(files) {
-  if (!files.length) return;
-  files.forEach(f => queue.push({ name: f.name || 'Audio', file: f, status: 'Pending' }));
-  renderQueue();
-  toast(`Added ${files.length} file(s) to queue`);
-  if (activeIdx === -1) loadQueueItem(0);
-}
-
 $('loadToneBtn').onclick = () => {
-  const sr = audioCtx.sampleRate, len = sr * 2.5;
-  const buf = audioCtx.createBuffer(1, len, sr);
+  const sr = audioCtx.sampleRate, len = sr * 2.5, buf = audioCtx.createBuffer(1, len, sr);
   const d = buf.getChannelData(0);
   for (let i = 0; i < len; i++) d[i] = Math.sin(2 * Math.PI * 440 * i / sr) * Math.exp(-i / (sr * 1.2)) * 0.5;
   queue.push({ name: 'DJ-Test-Tone.wav', buffer: buf, status: 'Ready' });
-  renderQueue();
-  loadQueueItem(queue.length - 1);
-  toast('Test tone loaded');
+  renderQueue(); loadQueueItem(queue.length - 1); toast('Test tone loaded');
 };
 
 function renderQueue() {
@@ -420,30 +463,18 @@ function renderQueue() {
 
 async function loadQueueItem(idx) {
   if (idx < 0 || idx >= queue.length) return;
-  stopAudio();
-  activeIdx = idx;
-  const item = queue[idx];
-  item.status = 'Active';
+  stopAudio(); activeIdx = idx; undoStack = []; redoStack = [];
+  const item = queue[idx]; item.status = 'Active';
   $('activeFileName').textContent = item.name;
   $('clipTitleInput').value = item.name.replace(/\.[^.]+$/, '');
   try {
-    if (item.buffer) {
-      currentBuffer = item.buffer;
-    } else {
-      const ab = await item.file.arrayBuffer();
-      currentBuffer = await audioCtx.decodeAudioData(ab);
-    }
-    startTime = 0;
-    endTime = currentBuffer.duration;
-    $('startInput').value = startTime.toFixed(2);
-    $('endInput').value = endTime.toFixed(2);
+    currentBuffer = item.buffer ? item.buffer : await audioCtx.decodeAudioData(await item.file.arrayBuffer());
+    startTime = 0; endTime = currentBuffer.duration;
+    $('startInput').value = '0.00'; $('endInput').value = endTime.toFixed(2);
     $('durationBadge').textContent = fmt(currentBuffer.duration);
-    drawWaveform();
-    renderQueue();
+    drawWaveform(); renderQueue();
   } catch (err) {
-    item.status = 'Skipped';
-    renderQueue();
-    toast(`Could not decode ${item.name}`);
+    item.status = 'Skipped'; renderQueue(); toast(`Could not decode ${item.name}`);
   }
 }
 
@@ -451,19 +482,13 @@ function drawWaveform() {
   const c = $('waveform'), ctx = c.getContext('2d');
   ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, c.width, c.height);
   if (!currentBuffer) return;
-  const data = currentBuffer.getChannelData(0);
-  const step = Math.ceil(data.length / c.width), amp = c.height / 2;
-  const sx = (startTime / currentBuffer.duration) * c.width;
-  const ex = (endTime / currentBuffer.duration) * c.width;
-  ctx.fillStyle = 'rgba(56,189,248,0.16)';
-  ctx.fillRect(sx, 0, ex - sx, c.height);
+  const data = currentBuffer.getChannelData(0), step = Math.ceil(data.length / c.width), amp = c.height / 2;
+  const sx = (startTime / currentBuffer.duration) * c.width, ex = (endTime / currentBuffer.duration) * c.width;
+  ctx.fillStyle = 'rgba(56,189,248,0.16)'; ctx.fillRect(sx, 0, ex - sx, c.height);
   ctx.fillStyle = '#38bdf8';
   for (let i = 0; i < c.width; i++) {
     let min = 1, max = -1;
-    for (let j = 0; j < step; j++) {
-      const v = data[i * step + j] || 0;
-      if (v < min) min = v; if (v > max) max = v;
-    }
+    for (let j = 0; j < step; j++) { const v = data[i * step + j] || 0; if (v < min) min = v; if (v > max) max = v; }
     ctx.fillRect(i, (1 + min) * amp, 1, Math.max(1, (max - min) * amp));
   }
   ctx.fillStyle = '#10b981'; ctx.fillRect(sx, 0, 3, c.height);
@@ -472,101 +497,115 @@ function drawWaveform() {
 
 function playSelection() {
   if (!currentBuffer) return toast('Load an audio clip first');
-  stopAudio();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-  const src = audioCtx.createBufferSource();
-  const gain = audioCtx.createGain();
-  src.buffer = currentBuffer;
-  src.playbackRate.value = parseFloat($('speedSelect').value) || 1;
+  stopAudio(); if (audioCtx.state === 'suspended') audioCtx.resume();
+  const src = audioCtx.createBufferSource(), gain = audioCtx.createGain();
+  src.buffer = currentBuffer; src.playbackRate.value = parseFloat($('speedSelect').value) || 1;
   gain.gain.value = parseFloat($('gainSlider').value) || 1;
   src.connect(gain); gain.connect(audioCtx.destination);
   const dur = Math.max(0.05, endTime - startTime);
   src.loop = $('loopChk').checked;
   if (src.loop) { src.loopStart = startTime; src.loopEnd = endTime; src.start(0, startTime); }
-  else { src.start(0, startTime, dur); }
+  else src.start(0, startTime, dur);
   currentSource = src;
 }
-function stopAudio() {
-  if (currentSource) { try { currentSource.stop(); } catch(e){} currentSource = null; }
+function stopAudio() { if (currentSource) { try { currentSource.stop(); } catch(e){} currentSource = null; } }
+
+async function playBlobAudio(blob) {
+  stopAudio(); if (audioCtx.state === 'suspended') audioCtx.resume();
+  try {
+    const ab = await blob.arrayBuffer();
+    const buf = await audioCtx.decodeAudioData(ab);
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf; src.connect(audioCtx.destination); src.start(0);
+    currentSource = src;
+  } catch(e) { toast('Playback error'); }
 }
 
 $('playSelBtn').onclick = playSelection;
 $('stopSelBtn').onclick = stopAudio;
 $('masterStopBtn').onclick = stopAudio;
-$('prevBtn').onclick = () => { if (activeIdx > 0) loadQueueItem(activeIdx - 1); else toast('First clip in queue'); };
-$('nextBtn').onclick = () => { if (activeIdx < queue.length - 1) loadQueueItem(activeIdx + 1); else toast('Last clip in queue'); };
+$('prevBtn').onclick = () => { if (activeIdx > 0) loadQueueItem(activeIdx - 1); };
+$('nextBtn').onclick = () => { if (activeIdx < queue.length - 1) loadQueueItem(activeIdx + 1); };
 $('skipBtn').onclick = () => { if (activeIdx < queue.length - 1) loadQueueItem(activeIdx + 1); };
 $('removeBtn').onclick = () => {
-  if (activeIdx === -1) return;
-  queue.splice(activeIdx, 1);
-  if (queue.length === 0) { activeIdx = -1; currentBuffer = null; $('activeFileName').textContent = 'No audio loaded'; drawWaveform(); }
-  else loadQueueItem(Math.min(activeIdx, queue.length - 1));
-  renderQueue();
+  if (activeIdx === -1) return; queue.splice(activeIdx, 1);
+  if (!queue.length) { activeIdx = -1; currentBuffer = null; $('activeFileName').textContent = 'No audio loaded'; drawWaveform(); }
+  else loadQueueItem(Math.min(activeIdx, queue.length - 1)); renderQueue();
 };
 $('startInput').onchange = () => { startTime = Math.max(0, parseFloat($('startInput').value) || 0); drawWaveform(); };
 $('endInput').onchange = () => { endTime = Math.min(currentBuffer ? currentBuffer.duration : 0, parseFloat($('endInput').value) || 0); drawWaveform(); };
 $('setStartBtn').onclick = () => { $('startInput').value = startTime.toFixed(2); drawWaveform(); toast('Start updated'); };
 $('setEndBtn').onclick = () => { $('endInput').value = endTime.toFixed(2); drawWaveform(); toast('End updated'); };
 
-$('saveClipBtn').onclick = () => {
+$('saveClipBtn').onclick = async () => {
   if (!currentBuffer) return toast('No audio loaded');
   const title = $('clipTitleInput').value.trim() || $('activeFileName').textContent;
+  const wavBlob = bufferToWavBlob(currentBuffer, startTime, endTime);
   const entry = {
-    id: Date.now(),
-    title,
-    category: $('categorySelect').value,
+    id: Date.now(), title,
+    category: $('categorySelect').value || 'Custom',
     transcript: $('transcriptTextarea').value.trim(),
-    start: startTime,
-    end: endTime
+    start: startTime, end: endTime, audioBlob: wavBlob
   };
-  library.unshift(entry);
-  localStorage.setItem('dj_dialogue_lib_v1', JSON.stringify(library));
+  await saveClipToDB(entry);
+  await loadAllClipsFromDB();
   if (queue[activeIdx]) queue[activeIdx].status = 'Saved';
   renderQueue();
-  toast(`Saved "${title}" to Library`);
+  toast(`Saved "${title}" offline to ${entry.category}`);
   if ($('autoLoadNext').checked && activeIdx < queue.length - 1) {
-    $('transcriptTextarea').value = '';
-    loadQueueItem(activeIdx + 1);
+    $('transcriptTextarea').value = ''; loadQueueItem(activeIdx + 1);
   }
 };
 
 function renderLibrary() {
   const q = ($('searchLibrary').value || '').toLowerCase();
+  const f = $('filterFolderSelect').value || 'ALL';
   const list = $('libraryList'); list.innerHTML = '';
-  const items = library.filter(i => i.title.toLowerCase().includes(q) || (i.transcript || '').toLowerCase().includes(q));
-  if (!items.length) { list.innerHTML = '<p style="color:var(--muted);">No saved dialogues yet.</p>'; return; }
+  const items = library.filter(i => (f === 'ALL' || i.category === f) && (i.title.toLowerCase().includes(q) || (i.transcript || '').toLowerCase().includes(q)));
+  if (!items.length) { list.innerHTML = '<p style="color:var(--muted);">No saved dialogues in this folder.</p>'; return; }
   items.forEach(item => {
-    const row = document.createElement('div');
-    row.className = 'glass';
-    row.style.marginBottom = '8px';
+    const row = document.createElement('div'); row.className = 'glass'; row.style.marginBottom = '8px';
     row.innerHTML = `<div class="row between"><strong>${item.title}</strong><span class="badge">${item.category}</span></div>
-      <p style="margin:6px 0; font-size:13px; color:#e2e8f0;">${item.transcript || '(No transcript)'}</p>
-      <small style="color:var(--muted);">${fmt(item.start)} → ${fmt(item.end)}</small>`;
+      <p style="margin:6px 0; font-size:13px;">${item.transcript || '(No transcript)'}</p>
+      <div class="row between"><small style="color:var(--muted);">${fmt(item.start)} → ${fmt(item.end)}</small>
+      <div class="row"><button class="btn-5d btn-green play-clip-btn">▶ Play</button><button class="btn-5d btn-red del-clip-btn">Delete</button></div></div>`;
+    row.querySelector('.play-clip-btn').onclick = () => item.audioBlob && playBlobAudio(item.audioBlob);
+    row.querySelector('.del-clip-btn').onclick = async () => { await deleteClipFromDB(item.id); await loadAllClipsFromDB(); renderLibrary(); };
     list.appendChild(row);
   });
 }
 $('searchLibrary').oninput = renderLibrary;
+$('filterFolderSelect').onchange = renderLibrary;
 
 function renderPads() {
-  $('padCountBadge').textContent = `${library.length} Pads`;
+  const f = $('padFolderFilter').value || 'ALL';
+  const items = library.filter(i => f === 'ALL' || i.category === f);
+  $('padCountBadge').textContent = `${items.length} Pads`;
   const grid = $('padGrid'); grid.innerHTML = '';
-  if (!library.length) { grid.innerHTML = '<p style="color:var(--muted);">Save clips in the Cutter tab to populate your 5D DJ Pads.</p>'; return; }
-  library.forEach(item => {
-    const pad = document.createElement('button');
-    pad.className = 'dj-pad';
-    pad.innerHTML = `<strong>${item.title.slice(0,24)}</strong><small style="color:#bae6fd;">${item.category} • ${fmt(item.end - item.start)}</small>`;
-    pad.onclick = () => toast(`Pad triggered: ${item.title}`);
+  if (!items.length) { grid.innerHTML = '<p style="color:var(--muted);">Save clips in the Cutter tab to populate your 5D DJ Pads.</p>'; return; }
+  items.forEach(item => {
+    const pad = document.createElement('button'); pad.className = 'dj-pad';
+    pad.innerHTML = `<strong>${item.title.slice(0,26)}</strong><small style="color:#bae6fd;">${item.category} • ${fmt(item.end - item.start)}</small>`;
+    pad.onclick = () => { if (item.audioBlob) playBlobAudio(item.audioBlob); toast(`Playing: ${item.title}`); };
     grid.appendChild(pad);
   });
 }
+$('padFolderFilter').onchange = renderPads;
 
 $('exportJsonBtn').onclick = () => {
-  const blob = new Blob([JSON.stringify(library, null, 2)], { type: 'application/json' });
+  const meta = library.map(({ audioBlob, ...rest }) => rest);
+  const blob = new Blob([JSON.stringify({ folders, clips: meta }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'smart-dj-dialogue-backup.json'; a.click();
 };
-$('clearLibBtn').onclick = () => {
-  if (confirm('Clear all saved dialogues?')) { library = []; localStorage.removeItem('dj_dialogue_lib_v1'); renderLibrary(); toast('Library cleared'); }
+$('clearLibBtn').onclick = async () => {
+  if (!confirm('Clear all saved dialogues & offline audio?')) return;
+  if (!db) await openDB();
+  const tx = db.transaction('clips', 'readwrite'); tx.objectStore('clips').clear();
+  tx.oncomplete = async () => { await loadAllClipsFromDB(); renderLibrary(); renderPads(); toast('Library cleared'); };
 };
+
+renderFolders();
+openDB().then(() => loadAllClipsFromDB());
 </script>
 </body>
 </html>
