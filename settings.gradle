@@ -1,0 +1,2 @@
+rootProject.name = "TamilDJDialogueCutter5D"
+include ':app'
